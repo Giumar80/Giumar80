@@ -3,154 +3,293 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>La Mano Nera MMA — Guantoni (Anteprima)</title>
-  <meta name="description" content="Anteprima shop affiliato — Guantoni La Mano Nera MMA" />
+  <title>Taccuino | App di appunti nel browser</title>
+  <meta name="description" content="App per creare e organizzare appunti direttamente nel browser, con salvataggio locale e ricerca rapida." />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#f6f7f9;--fg:#111;--muted:#6b7280;--card:#fff;--border:#e5e7eb;--brand:#000}
-    *{box-sizing:border-box}
-    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto}
-    body{background:var(--bg);color:var(--fg)}
-    .container{max-width:1120px;margin:0 auto;padding:16px}
-    header{position:sticky;top:0;z-index:10;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--border);}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:40px;height:40px;border-radius:14px;background:#000;color:#fff;display:grid;place-items:center;font-weight:800}
-    h1{margin:0;font-size:20px}
-    .sub{font-size:12px;color:var(--muted)}
-    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
-    input[type="text"],select,button{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff}
-    main{padding:16px 0 56px}
-    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
-    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-    @media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column;height:100%;transition:box-shadow .2s ease, transform .2s ease;}
-    .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);transform:translateY(-2px);}
-    .imgwrap{width:100%;height:130px;background:#f1f5f9;display:grid;place-items:center;}
-    .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease;} 
-    .card:hover .imgwrap img{transform:scale(1.03);}
-    .card .body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;color:#000;}
-    .title{font-weight:700;line-height:1.3;font-size:18px;color:#000;}
-    .price{font-weight:800;font-size:20px;color:#000;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;width:100%}
-    .note{font-size:12px;color:#6b7280}
-    footer{border-top:1px solid var(--border);background:#fff;padding:16px 0;color:#6b7280;font-size:14px}
+    :root {
+      --bg: #f7f8fb;
+      --fg: #0f172a;
+      --muted: #6b7280;
+      --card: #fff;
+      --border: #e5e7eb;
+      --brand: #111827;
+      --accent: #2563eb;
+      --shadow: 0 8px 30px rgba(15, 23, 42, .12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto; }
+    body { background: radial-gradient(circle at 20% 20%, rgba(37,99,235,0.06), transparent 35%), radial-gradient(circle at 80% 0%, rgba(59,130,246,0.05), transparent 40%), var(--bg); color: var(--fg); }
+    a { color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px 64px; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,248,251,0.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 44px; height: 44px; border-radius: 14px; background: #111827; color: #fff; display: grid; place-items: center; font-weight: 800; box-shadow: var(--shadow); }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    input[type="text"], textarea, select, button { font: inherit; }
+    input[type="text"], textarea, select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+    input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .pill svg { color: var(--muted); }
+    main { padding: 24px 0; display: grid; gap: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    form { display: grid; gap: 12px; }
+    .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    @media(max-width: 720px) { .row { grid-template-columns: 1fr; } }
+    textarea { min-height: 120px; resize: vertical; }
+    .options { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .color-swatch { display: grid; grid-template-columns: repeat(5, 34px); gap: 10px; }
+    .color-btn { width: 34px; height: 34px; border-radius: 12px; border: 2px solid transparent; background: #e5e7eb; cursor: pointer; }
+    .color-btn.active { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+    .checkbox { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    button[type="submit"], .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: none; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 10px 25px rgba(37,99,235,0.35); transition: transform .1s ease, box-shadow .2s ease; font-weight: 700; }
+    button[type="submit"]:active, .action-btn:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+    .note { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); display: grid; gap: 10px; min-height: 170px; box-shadow: 0 2px 10px rgba(15,23,42,.05); position: relative; overflow: hidden; }
+    .note .meta { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 10px; }
+    .note h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+    .note p { margin: 0; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(15,23,42,0.05); color: var(--muted); font-size: 12px; font-weight: 600; }
+    .note .actions { justify-content: flex-start; }
+    .ghost { background: transparent; border: 1px solid var(--border); color: var(--fg); box-shadow: none; }
+    .ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .note .pin { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(37,99,235,0.12); color: var(--accent); font-weight: 700; font-size: 12px; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 12px; border: 1px dashed var(--border); border-radius: 14px; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; padding: 16px 0 28px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px;flex-wrap:wrap">
+    <div class="container hero">
       <div class="brand">
-        <div class="logo">LMN</div>
+        <div class="logo">TN</div>
         <div>
-          <h1>La Mano Nera MMA — Guantoni</h1>
-          <div class="sub">Selezione affiliata • Link ufficiali del Maestro Giuseppe Martorano</div>
+          <h1>Taccuino</h1>
+          <div class="sub">App per appunti nel browser, con salvataggio locale e ricerca istantanea.</div>
         </div>
       </div>
-      <div class="toolbar">
-        <input id="search" type="text" placeholder="Cerca guantoni…" />
+      <div class="actions">
+        <label class="pill" for="search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="search" type="text" placeholder="Cerca per titolo o testo" style="border:none; padding:0; min-width:200px;" />
+        </label>
         <select id="sort">
-          <option value="price-asc">Prezzo ↑</option>
-          <option value="price-desc">Prezzo ↓</option>
-          <option value="name-asc">Nome A→Z</option>
-          <option value="name-desc">Nome Z→A</option>
+          <option value="newest">Più recenti</option>
+          <option value="oldest">Meno recenti</option>
+          <option value="title">Titolo (A→Z)</option>
+          <option value="color">Colore</option>
         </select>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <h2 style="margin:20px 0 10px;font-size:22px;font-weight:800;color:#000;letter-spacing:.02em;text-transform:uppercase">Guantoni</h2>
-    <div id="grid-guantoni" class="grid"></div>
+    <section class="panel" aria-label="Crea o modifica un appunto">
+      <h2>Nuovo appunto</h2>
+      <form id="note-form">
+        <div class="row">
+          <input type="text" id="title" placeholder="Titolo" autocomplete="off" required />
+          <div class="options" style="justify-content:flex-end;">
+            <label class="checkbox">
+              <input type="checkbox" id="pinned" /> Fissa in alto
+            </label>
+          </div>
+        </div>
+        <textarea id="content" placeholder="Scrivi qui le tue idee, to-do, o pensieri..." required></textarea>
+        <div class="options" style="justify-content:space-between;">
+          <div class="color-swatch" aria-label="Seleziona colore">
+            <button type="button" class="color-btn" data-color="#fef3c7" style="background:#fef3c7"></button>
+            <button type="button" class="color-btn" data-color="#e0f2fe" style="background:#e0f2fe"></button>
+            <button type="button" class="color-btn" data-color="#ecfccb" style="background:#ecfccb"></button>
+            <button type="button" class="color-btn" data-color="#fce7f3" style="background:#fce7f3"></button>
+            <button type="button" class="color-btn" data-color="#fff" style="background:#ffffff"></button>
+          </div>
+          <div class="options" style="gap:8px;">
+            <button type="submit">Salva appunto</button>
+            <button type="button" class="action-btn ghost" id="reset">Pulisci</button>
+          </div>
+        </div>
+      </form>
+    </section>
 
-    <h2 style="margin:40px 0 10px;font-size:22px;font-weight:800;color:#000;letter-spacing:.02em;text-transform:uppercase">Paradenti</h2>
-    <div id="grid-paradenti" class="grid"></div>
+    <section class="panel" aria-label="Lista degli appunti">
+      <h2>I tuoi appunti</h2>
+      <div id="notes" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>Non ci sono appunti. Aggiungine uno qui sopra! 📝</div>
+    </section>
   </main>
 
   <footer>
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <span>© <span id="year"></span> La Mano Nera MMA — Sezione Guantoni</span>
-      <span>Link affiliati Amazon • Prezzi e disponibilità possono variare</span>
-    </div>
+    App di appunti offline (salva nel tuo browser) • <span id="count"></span> appunti
   </footer>
 
   <script>
-    const $ = (s, c=document) => c.querySelector(s);
-    const gridGuantoni = $('#grid-guantoni');
-    const gridParadenti = $('#grid-paradenti');
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const form = $('#note-form');
+    const titleInput = $('#title');
+    const contentInput = $('#content');
+    const pinnedInput = $('#pinned');
+    const notesGrid = $('#notes');
+    const emptyState = $('#empty');
     const search = $('#search');
-    const sortSel = $('#sort');
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const sortSelect = $('#sort');
+    const resetBtn = $('#reset');
+    const count = $('#count');
+    const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
 
-    let products = [
-      { name: "Mytra Fusion", price: 34.99, image_url: "https://m.media-amazon.com/images/I/81pyWHgR6qL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4oE7Dvk", category: "guantoni" },
-      { name: "LEONE 1947", price: 33.81, image_url: "https://m.media-amazon.com/images/I/81yDME7wKdL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4hRHeaF", category: "guantoni" },
-      { name: "Venum Challenger 3.0", price: 38.49, image_url: "https://m.media-amazon.com/images/I/81IkCNrC+AL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4hXwB6m", category: "guantoni" },
-      { name: "FIGHTR® Paradenti", price: 14.99, image_url: "https://m.media-amazon.com/images/I/71IGbN+QYuL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4445nF9", category: "paradenti" },
-      { name: "LEONE 1947 - TOP GUARD", price: 10.99, image_url: "https://m.media-amazon.com/images/I/510dyT0SoUL._AC_SL1294_.jpg", affiliate_url: "https://amzn.to/4hSbfab", category: "paradenti" }
-    ];
+    const storageKey = 'taccuino-notes';
+    const state = {
+      notes: loadNotes(),
+      editingId: null,
+      color: colorButtons[0].dataset.color
+    };
 
-    function numberize(v){
-      const n = typeof v==='number' ? v : parseFloat(String(v).replace(/[^0-9.,]/g,'').replace(',','.'));
-      return isNaN(n)? null : n;
+    colorButtons[0].classList.add('active');
+
+    function loadNotes() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        return saved ? JSON.parse(saved) : [];
+      } catch (err) {
+        console.warn('Impossibile leggere dal localStorage', err);
+        return [];
+      }
     }
-    function formatPrice(v){
-      const n = numberize(v); if(n===null) return v??'';
-      return n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+
+    function saveNotes() {
+      localStorage.setItem(storageKey, JSON.stringify(state.notes));
     }
 
-    function render(){
-      const q = search.value.trim().toLowerCase();
-      let list = products.filter(p => !q || (p.name||'').toLowerCase().includes(q));
-      const s = sortSel.value;
-      if(s==='price-asc') list.sort((a,b)=> (numberize(a.price)||Infinity)-(numberize(b.price)||Infinity));
-      if(s==='price-desc') list.sort((a,b)=> (numberize(b.price)||-Infinity)-(numberize(a.price)||-Infinity));
-      if(s==='name-asc') list.sort((a,b)=> (a.name||'').localeCompare(b.name||''));
-      if(s==='name-desc') list.sort((a,b)=> (b.name||'').localeCompare(a.name||''));
+    function randomId() {
+      return crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+    }
 
-      const guantoni = list.filter(p=>p.category==='guantoni');
-      const paradenti = list.filter(p=>p.category==='paradenti');
+    function formatDate(ts) {
+      return new Date(ts).toLocaleString('it-IT', { dateStyle: 'medium', timeStyle: 'short' });
+    }
 
-      const renderList = (arr, container) => {
-        container.innerHTML = '';
-        arr.forEach(p=>{
-          const art = document.createElement('article');
-          art.className='card';
-          art.innerHTML = `
-            <div class="imgwrap">${p.image_url?`<img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy"/>`:'<div class="note">Nessuna immagine</div>'}</div>
-            <div class="body">
-              <div class="title">${escapeHtml(p.name)}</div>
-              <div class="price">${formatPrice(p.price)}</div>
-              <a class="btn" href="${p.affiliate_url}" target="_blank" rel="nofollow sponsored noopener">Acquista su Amazon
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 12h11.586l-4.293-4.293 1.414-1.414L20.414 12l-6.707 6.707-1.414-1.414L16.586 13H5z"/></svg>
-              </a>
-              <button class="btn share-btn" type="button">Condividi</button>
-            </div>`;
-          container.appendChild(art);
-          const shareBtn = art.querySelector('.share-btn');
-          shareBtn.addEventListener('click', ()=>{
-            if (navigator.share) {
-              navigator.share({ title: p.name, url: p.affiliate_url });
-            } else if (navigator.clipboard) {
-              navigator.clipboard.writeText(p.affiliate_url).then(()=>alert('Link copiato negli appunti.'));
-            } else {
-              alert('Condivisione non supportata. Copia manualmente: ' + p.affiliate_url);
-            }
-          });
+    function setColor(color) {
+      state.color = color;
+      colorButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.color === color));
+    }
+
+    colorButtons.forEach(btn => btn.addEventListener('click', () => setColor(btn.dataset.color)));
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const title = titleInput.value.trim() || 'Senza titolo';
+      const content = contentInput.value.trim();
+      if (!content) {
+        contentInput.focus();
+        return;
+      }
+      const now = Date.now();
+
+      if (state.editingId) {
+        const idx = state.notes.findIndex(n => n.id === state.editingId);
+        if (idx !== -1) {
+          state.notes[idx] = { ...state.notes[idx], title, content, pinned: pinnedInput.checked, color: state.color, updatedAt: now };
+        }
+      } else {
+        state.notes.unshift({
+          id: randomId(),
+          title,
+          content,
+          pinned: pinnedInput.checked,
+          color: state.color,
+          createdAt: now,
+          updatedAt: now
         });
-      };
+      }
 
-      renderList(guantoni, gridGuantoni);
-      renderList(paradenti, gridParadenti);
+      saveNotes();
+      render();
+      form.reset();
+      setColor(colorButtons[0].dataset.color);
+      pinnedInput.checked = false;
+      state.editingId = null;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      setColor(colorButtons[0].dataset.color);
+      pinnedInput.checked = false;
+      state.editingId = null;
+    });
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const sorted = [...state.notes].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        if (sortSelect.value === 'oldest') return (a.updatedAt || a.createdAt) - (b.updatedAt || b.createdAt);
+        if (sortSelect.value === 'title') return a.title.localeCompare(b.title, 'it');
+        if (sortSelect.value === 'color') return (a.color || '').localeCompare(b.color || '');
+        return (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt);
+      }).filter(n => !query || n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query));
+
+      notesGrid.innerHTML = '';
+      emptyState.hidden = sorted.length > 0;
+      count.textContent = `${state.notes.length} ${state.notes.length === 1 ? 'appunto' : 'appunti'}`;
+
+      sorted.forEach(note => {
+        const card = document.createElement('article');
+        card.className = 'note';
+        card.style.background = note.color || '#fff';
+        card.innerHTML = `
+          ${note.pinned ? '<span class="pin">Fissato</span>' : ''}
+          <div class="meta">
+            <span class="badge">Aggiornato ${formatDate(note.updatedAt || note.createdAt)}</span>
+          </div>
+          <h3>${escapeHtml(note.title)}</h3>
+          <p>${escapeHtml(note.content)}</p>
+          <div class="actions">
+            <button class="action-btn ghost" data-id="${note.id}" data-action="edit">Modifica</button>
+            <button class="action-btn ghost" data-id="${note.id}" data-action="toggle-pin">${note.pinned ? 'Rimuovi pin' : 'Fissa'}</button>
+            <button class="action-btn ghost" data-id="${note.id}" data-action="delete">Elimina</button>
+          </div>
+        `;
+        notesGrid.appendChild(card);
+      });
     }
 
-    function escapeHtml(s){
-      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     }
+
+    notesGrid.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-id]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const note = state.notes.find(n => n.id === id);
+      if (!note) return;
+
+      if (action === 'delete') {
+        state.notes = state.notes.filter(n => n.id !== id);
+      } else if (action === 'toggle-pin') {
+        note.pinned = !note.pinned;
+        note.updatedAt = Date.now();
+      } else if (action === 'edit') {
+        state.editingId = id;
+        titleInput.value = note.title;
+        contentInput.value = note.content;
+        pinnedInput.checked = !!note.pinned;
+        setColor(note.color || colorButtons[0].dataset.color);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      saveNotes();
+      render();
+    });
 
     search.addEventListener('input', render);
-    sortSel.addEventListener('change', render);
+    sortSelect.addEventListener('change', render);
 
     render();
   </script>
