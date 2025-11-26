@@ -1,16 +1,22 @@
-## Hi there 👋
+# Taccuino nel browser
 
-<!--
-**Giumar80/Giumar80** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+App di appunti moderna che salva tutto in locale, con colori personalizzati, ricerca istantanea e possibilità di fissare in alto le note importanti. Funziona da file statico, ideale anche per GitHub Pages.
 
-Here are some ideas to get you started:
+## Come provarla
+1. Installa le dipendenze una volta:
+   ```bash
+   npm install
+   ```
+2. Avvia un server di anteprima locale (porta 4173):
+   ```bash
+   npm run preview
+   ```
+   Poi apri http://localhost:4173 nel browser.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+L’interfaccia è reattiva e non richiede backend né connessione esterna per i font (usa la famiglia di sistema per restare rapida e offline-friendly).
+
+## Test
+Esegui la suite jsdom per verificare sanificazione HTML, rendering e salvataggio delle note:
+```bash
+npm test -- --runInBand
+```

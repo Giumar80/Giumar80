@@ -1,0 +1,18 @@
+{
+  "name": "giumar80",
+  "version": "1.0.0",
+  "description": "App di appunti nel browser con salvataggio locale.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "preview": "http-server -p 4173 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "jsdom": "^27.2.0"
+  }
+}
