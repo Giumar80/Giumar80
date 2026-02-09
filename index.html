@@ -3,156 +3,468 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>La Mano Nera MMA — Guantoni (Anteprima)</title>
-  <meta name="description" content="Anteprima shop affiliato — Guantoni La Mano Nera MMA" />
+  <title>Aurora GX — Browser Futuristico per Gaming Online</title>
+  <meta name="description" content="Concept: browser futuristico per gaming competitivo online, con sicurezza avanzata e gestione RAM ultra snella." />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#f6f7f9;--fg:#111;--muted:#6b7280;--card:#fff;--border:#e5e7eb;--brand:#000}
+    :root{
+      --bg:#0b1224;
+      --fg:#ffffff;
+      --muted:#dbe4ff;
+      --card:#16213f;
+      --card-2:#1a2b52;
+      --accent:#4f46e5;
+      --accent-2:#22d3ee;
+      --accent-3:#a3e635;
+      --border:#2f4270;
+      --glow:0 0 36px rgba(99,102,241,.5);
+      --glow-strong:0 0 55px rgba(34,211,238,.55);
+      --glass:rgba(12,18,40,.8);
+    }
     *{box-sizing:border-box}
-    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto}
-    body{background:var(--bg);color:var(--fg)}
-    .container{max-width:1120px;margin:0 auto;padding:16px}
-    header{position:sticky;top:0;z-index:10;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--border);}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Space Grotesk", "Inter", system-ui, -apple-system, Segoe UI, Roboto;
+      color:var(--fg);
+      background:radial-gradient(circle at top, rgba(99,102,241,.45), transparent 50%),
+                 radial-gradient(circle at 80% 20%, rgba(34,211,238,.35), transparent 45%),
+                 radial-gradient(circle at 20% 80%, rgba(163,230,53,.28), transparent 42%),
+                 linear-gradient(180deg, rgba(11,18,36,.95), rgba(6,10,24,.98)),
+                 var(--bg);
+    }
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(18px);
+      background:var(--glass);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
     .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:40px;height:40px;border-radius:14px;background:#000;color:#fff;display:grid;place-items:center;font-weight:800}
-    h1{margin:0;font-size:20px}
-    .sub{font-size:12px;color:var(--muted)}
-    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
-    input[type="text"],select,button{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff}
-    main{padding:16px 0 56px}
-    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
-    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-    @media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column;height:100%;transition:box-shadow .2s ease, transform .2s ease;}
-    .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);transform:translateY(-2px);}
-    .imgwrap{width:100%;height:130px;background:#f1f5f9;display:grid;place-items:center;}
-    .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease;} 
-    .card:hover .imgwrap img{transform:scale(1.03);}
-    .card .body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;color:#000;}
-    .title{font-weight:700;line-height:1.3;font-size:18px;color:#000;}
-    .price{font-weight:800;font-size:20px;color:#000;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;width:100%}
-    .note{font-size:12px;color:#6b7280}
-    footer{border-top:1px solid var(--border);background:#fff;padding:16px 0;color:#6b7280;font-size:14px}
+    .logo{
+      width:42px;height:42px;border-radius:12px;
+      display:grid;place-items:center;font-weight:700;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#0b0f1a;box-shadow:var(--glow);
+    }
+    .badge{
+      border:1px solid rgba(34,211,238,.4);
+      color:var(--accent-2);
+      padding:6px 10px;border-radius:999px;font-size:12px;
+      text-transform:uppercase;letter-spacing:.1em;
+    }
+    .cta{
+      display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;
+    }
+    .btn{
+      border:1px solid transparent;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#0b0f1a;font-weight:600;
+      padding:12px 18px;border-radius:12px;
+      text-decoration:none;display:inline-flex;gap:8px;align-items:center;
+      box-shadow:var(--glow);
+    }
+    .btn.secondary{
+      background:transparent;border:1px solid var(--border);color:var(--fg);box-shadow:none;
+    }
+    .hero{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;align-items:center;padding:48px 0;
+    }
+    .hero h1{font-size:46px;margin:0 0 16px;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+    .hero p{margin:0;color:var(--muted);font-size:18px;line-height:1.7}
+    .glow-card{
+      background:linear-gradient(140deg, rgba(79,70,229,.25), rgba(34,211,238,.18));
+      border:1px solid var(--border);
+      border-radius:20px;padding:22px;box-shadow:0 15px 40px rgba(3,7,18,.45);
+    }
+    .browser-mock{
+      margin-top:20px;
+      border-radius:18px;
+      border:1px solid rgba(148,163,184,.35);
+      background:linear-gradient(180deg, rgba(26,43,82,.95), rgba(12,20,44,.98));
+      box-shadow:var(--glow-strong);
+      overflow:hidden;
+    }
+    .mock-top{
+      display:flex;align-items:center;gap:8px;
+      padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.15);
+      background:rgba(26,43,82,.92);
+      font-size:12px;color:#eef2ff;
+    }
+    .mock-dot{
+      width:10px;height:10px;border-radius:50%;
+      background:#f97316;box-shadow:0 0 8px rgba(249,115,22,.6);
+    }
+    .mock-dot:nth-child(2){background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.6)}
+    .mock-dot:nth-child(3){background:#a3e635;box-shadow:0 0 8px rgba(163,230,53,.6)}
+    .mock-body{
+      padding:18px;
+      display:grid;gap:14px;
+    }
+    .mock-row{
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    }
+    .mock-card{
+      flex:1 1 160px;
+      min-height:80px;
+      border-radius:14px;
+      background:rgba(30,41,59,.9);
+      border:1px solid rgba(148,163,184,.35);
+      padding:12px;color:#f8fafc;font-size:13px;
+    }
+    .mock-card strong{display:block;color:#fff;margin-bottom:6px}
+    .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+    .spec{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;
+      box-shadow:0 10px 24px rgba(5,8,20,.45);
+    }
+    .spec h3{margin:0 0 8px;font-size:18px}
+    .spec p{margin:0;color:var(--muted);line-height:1.5}
+    .section{padding:32px 0}
+    .section-title{display:flex;align-items:center;gap:12px}
+    .section-title span{
+      width:12px;height:12px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-3));
+      box-shadow:0 0 12px rgba(163,230,53,.4);
+    }
+    .pill-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{
+      padding:10px 14px;border-radius:999px;border:1px solid var(--border);
+      background:rgba(17,24,39,.75);color:var(--fg);font-size:14px;
+    }
+    .panel{
+      background:var(--card-2);border:1px solid var(--border);
+      border-radius:20px;padding:22px;
+      box-shadow:0 12px 28px rgba(5,8,20,.5);
+    }
+    .panel ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.7}
+    footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:14px}
   </style>
 </head>
 <body>
   <header>
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px;flex-wrap:wrap">
+    <div class="container nav">
       <div class="brand">
-        <div class="logo">LMN</div>
+        <div class="logo">GX</div>
         <div>
-          <h1>La Mano Nera MMA — Guantoni</h1>
-          <div class="sub">Selezione affiliata • Link ufficiali del Maestro Giuseppe Martorano</div>
+          <div style="font-weight:700">Aurora GX</div>
+          <div style="color:var(--muted);font-size:12px">Browser futuristico per competizioni online</div>
         </div>
       </div>
-      <div class="toolbar">
-        <input id="search" type="text" placeholder="Cerca guantoni…" />
-        <select id="sort">
-          <option value="price-asc">Prezzo ↑</option>
-          <option value="price-desc">Prezzo ↓</option>
-          <option value="name-asc">Nome A→Z</option>
-          <option value="name-desc">Nome Z→A</option>
-        </select>
+      <div class="cta">
+        <span class="badge">Secure Core v9</span>
+        <a class="btn" href="#dettagli">Richiedi accesso</a>
+        <a class="btn secondary" href="#roadmap">Roadmap</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <h2 style="margin:20px 0 10px;font-size:22px;font-weight:800;color:#000;letter-spacing:.02em;text-transform:uppercase">Guantoni</h2>
-    <div id="grid-guantoni" class="grid"></div>
+    <section class="hero">
+      <div>
+        <h1>Aurora GX — browser perfetto per gaming online competitivo.</h1>
+        <p>
+          Progetto da Lead Architect + Security Engineer + Performance Engineer: massima sicurezza credenziali,
+          latenza ultra-bassa anche con VPN e gestione RAM/CPU minimale. Zero bypass illegali: compatibilità web
+          completa e rispetto dei sistemi anti-cheat.
+        </p>
+        <div class="spec-grid">
+          <div class="spec">
+            <h3>Sicurezza totale</h3>
+            <p>Zero-trust per password, estensioni e storage con isolamento rigoroso.</p>
+          </div>
+          <div class="spec">
+            <h3>Prestazioni stabili</h3>
+            <p>Scheduler dedicato alle schede attive, QoS intelligente e anti-jitter.</p>
+          </div>
+          <div class="spec">
+            <h3>UX essenziale</h3>
+            <p>Solo funzioni cruciali per match, streaming e guide rapide.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glow-card">
+        <h2 style="margin-top:0">Modalità Competizione</h2>
+        <p style="color:var(--muted);line-height:1.6">
+          Overlay leggero per latenza, sicurezza e consumo risorse. Nessuna interruzione: tutto è ottimizzato
+          per sessioni lunghe con input costante e stabile.
+        </p>
+        <div class="pill-group">
+          <div class="pill">Low-Latency Stack</div>
+          <div class="pill">Vault credenziali</div>
+          <div class="pill">RAM Slim</div>
+          <div class="pill">Anti-Phishing ML</div>
+        </div>
+        <div class="browser-mock" aria-label="Mockup UI del browser Aurora GX">
+          <div class="mock-top">
+            <span class="mock-dot"></span>
+            <span class="mock-dot"></span>
+            <span class="mock-dot"></span>
+            <span style="margin-left:auto">Match Mode • 120 fps • 9 ms</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-row">
+              <div class="mock-card">
+                <strong>Latency Guard</strong>
+                QUIC attivo • pacing stabile
+              </div>
+              <div class="mock-card">
+                <strong>RAM Slim Engine</strong>
+                1.1 GB • schede ibernate 8
+              </div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-card">
+                <strong>Vault credenziali</strong>
+                Passkey + 2FA locale
+              </div>
+              <div class="mock-card">
+                <strong>Threat Shield</strong>
+                0 minacce • 0 estensioni
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <h2 style="margin:40px 0 10px;font-size:22px;font-weight:800;color:#000;letter-spacing:.02em;text-transform:uppercase">Paradenti</h2>
-    <div id="grid-paradenti" class="grid"></div>
+    <section class="section" id="dettagli">
+      <div class="section-title">
+        <span></span>
+        <h2>0) Definizione di “Navigare” (core)</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Pipeline: URL → DNS → connessione (TCP/TLS/QUIC) → HTTP/2-3 → download risorse → cache → parser HTML/CSS/JS → layout → paint → compositing GPU.</li>
+          <li>Redirect: massimo 5 chain, stop su downgrade HTTPS → HTTP. Perché: evitare hijack. Costo: 1-2 ms extra per validazione.</li>
+          <li>Errori/timeout: timeouts dinamici (RTT*4). Perché: resilienza su jitter. Costo: logica extra nel networking stack.</li>
+          <li>Captive portal: detection con probe HTTPS e fallback. Perché: evitare loop di login. Costo: richiesta di controllo ogni 10 min.</li>
+          <li>Pacchetti persi/jitter: pacing a rate adattivo, retry selettivo QUIC. Perché: input stabile. Costo: leggero overhead CPU.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>1) KPI misurabili</h2>
+      </div>
+      <div class="spec-grid">
+        <div class="spec">
+          <h3>Avvio &amp; UI</h3>
+          <p>Cold start ≤ 850 ms, warm start ≤ 350 ms. TTI homepage ≤ 1.2 s.</p>
+        </div>
+        <div class="spec">
+          <h3>Idle resources</h3>
+          <p>RAM idle ≤ 420 MB (1 profilo), CPU idle ≤ 0.3% su 8 core.</p>
+        </div>
+        <div class="spec">
+          <h3>Carico pesante</h3>
+          <p>Pagina pesante (20 MB): TTI ≤ 2.6 s, total load ≤ 4.5 s.</p>
+        </div>
+        <div class="spec">
+          <h3>VPN overhead</h3>
+          <p>Overhead rete ≤ 12%, CPU +1.5% con WireGuard attivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>2) Motore &amp; Architettura</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Base Chromium LTS. Perché: compatibilità massima con servizi gaming. Costo: footprint maggiore rispetto a motori più piccoli.</li>
+          <li>Multi-process + site isolation. Perché: riduzione impatto exploit cross-site. Costo: +5-10% RAM su molte schede.</li>
+          <li>Sandbox rigorosa + GPU process dedicato. Perché: isolare rendering WebGL/WebGPU. Costo: leggero overhead IPC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>3) Navigation Stack &amp; Networking</h2>
+      </div>
+      <div class="spec-grid">
+        <div class="panel">
+          <h3>DNS &amp; leak prevention</h3>
+          <ul>
+            <li>DoH/DoT automatico, fallback DNS di sistema. Perché: privacy + resilienza. Costo: +1 RTT su primo lookup.</li>
+            <li>Split DNS con VPN + blocco DNS leak. Perché: routing coerente. Costo: gestione policy in client VPN.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>IPv4/IPv6, proxy, PAC</h3>
+          <ul>
+            <li>Dual-stack prefer IPv6 se stabile. Perché: latenza migliore. Costo: keepalive extra.</li>
+            <li>Proxy/PAC compatibili e verificati. Perché: ambienti aziendali/gaming café. Costo: parse PAC.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>QUIC/HTTP3 &amp; pacing</h3>
+          <ul>
+            <li>Profilo “Low Latency”: QUIC on, disable se RTT instabile. Perché: ridurre handshake. Costo: controllo dinamico.</li>
+            <li>Connection pooling e prioritizzazione richieste, anti-bufferbloat. Perché: input fluido. Costo: scheduler rete custom.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Realtime &amp; WebRTC</h3>
+          <ul>
+            <li>WebSocket stabilizzato con heartbeat. Perché: chat/streaming stabili. Costo: traffico minimo extra.</li>
+            <li>WebRTC: policy anti-leak STUN, toggle gamer. Perché: privacy. Costo: fallback TURN più lento.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Cache &amp; download</h3>
+          <ul>
+            <li>Cache “safe”: no cache su login/store critici. Perché: evitare token stale. Costo: reload più frequente.</li>
+            <li>Download manager: hash opzionale + quarantena OS. Perché: sicurezza. Costo: CPU extra per hash.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>4) Performance Plan</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Tab suspension aggressiva per background. Perché: RAM minima. Costo: resume +200-400 ms.</li>
+          <li>Discard policy: chiude processi inattivi sopra soglia RAM. Perché: stabilità. Costo: possibile reload.</li>
+          <li>Scheduler foreground: priorità assoluta al tab match. Perché: input stabile. Costo: riduce risorse agli altri tab.</li>
+          <li>Gaming Mode: blocco animazioni, throttling estensioni, prefetch controllato. Perché: CPU bassa. Costo: meno eye-candy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>5) Sicurezza</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Phishing/malware: ML locale + blocklist firmata. Perché: zero phishing. Costo: +20-30 MB storage.</li>
+          <li>Permessi sito granulari e default deny su sensibili (mic, cam). Perché: privacy. Costo: più prompt.</li>
+          <li>Isolamento storage/cookie per sito. Perché: anti-tracking e anti-frode. Costo: compatibilità da testare.</li>
+          <li>Passkey/2FA integrati con vault locale cifrato. Perché: nessuna password rubata. Costo: gestione chiavi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>6) Estensioni</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Default: nessuna estensione. Perché: superficie d’attacco minima. Costo: meno personalizzazione.</li>
+          <li>Opzione allowlist firmata o “mini-moduli” interni (adblock leggero, password vault). Perché: sicurezza. Costo: manutenzione interna.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>7) VPN &amp; scenari</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Compatibile WireGuard/OpenVPN con split tunneling. Perché: ridurre latenza. Costo: UI complessa.</li>
+          <li>Kill switch per sessioni competitive. Perché: evitare drop improvvisi. Costo: rischio blocco temporaneo.</li>
+          <li>Mitigazioni tipiche: MTU tuning, fallback TCP, auto-detect jitter. Perché: stabilità. Costo: logica extra.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>8) Privacy (legale)</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Riduzione fingerprint surface senza spoof aggressivo. Perché: compatibilità anti-bot. Costo: anonimato limitato.</li>
+          <li>Profili separati per gaming/streaming/guide. Perché: isolamento dati. Costo: storage duplicato.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>9) UX minimal</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Profili rapidi: Match / Streaming / Guide. Perché: zero friction. Costo: 3 preset da mantenere.</li>
+          <li>Hotkeys essenziali e overlay opzionale leggero. Perché: velocità. Costo: training minimo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span></span>
+        <h2>10) Threat model</h2>
+      </div>
+      <div class="panel">
+        <ul>
+          <li>Phishing → furto credenziali → ML + vault locale + passkey.</li>
+          <li>Estensioni malevole → keylogging → default no extensions + allowlist firmata.</li>
+          <li>Exploit WebGPU/WebGL → RCE → GPU process isolato + sandbox.</li>
+          <li>DNS hijack → man-in-the-middle → DoH/DoT + pinning HSTS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-title">
+        <span></span>
+        <h2>11) Roadmap + Test plan</h2>
+      </div>
+      <div class="spec-grid">
+        <div class="spec">
+          <h3>Roadmap</h3>
+          <p>Alpha: core networking &amp; vault. Beta: scheduler + gaming mode. Launch: hardening + UX finale.</p>
+        </div>
+        <div class="spec">
+          <h3>Benchmark</h3>
+          <p>Lighthouse gaming profile, TTI, memory baseline, GPU pipeline.</p>
+        </div>
+        <div class="spec">
+          <h3>Soak 24h</h3>
+          <p>Sessione continua con 10 tab + streaming, verifica leak memoria.</p>
+        </div>
+        <div class="spec">
+          <h3>VPN/jitter</h3>
+          <p>Test WireGuard/OpenVPN con jitter 20-50 ms, loss 1-3%.</p>
+        </div>
+        <div class="spec">
+          <h3>Security</h3>
+          <p>Simulazioni phishing, estensioni malevole, download trojan, CSP.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <span>© <span id="year"></span> La Mano Nera MMA — Sezione Guantoni</span>
-      <span>Link affiliati Amazon • Prezzi e disponibilità possono variare</span>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span>© 2046 Aurora GX Concept</span>
+      <span>Progettato per il gaming competitivo e la massima sicurezza delle credenziali.</span>
     </div>
   </footer>
-
-  <script>
-    const $ = (s, c=document) => c.querySelector(s);
-    const gridGuantoni = $('#grid-guantoni');
-    const gridParadenti = $('#grid-paradenti');
-    const search = $('#search');
-    const sortSel = $('#sort');
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    let products = [
-      { name: "Mytra Fusion", price: 34.99, image_url: "https://m.media-amazon.com/images/I/81pyWHgR6qL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4oE7Dvk", category: "guantoni" },
-      { name: "LEONE 1947", price: 33.81, image_url: "https://m.media-amazon.com/images/I/81yDME7wKdL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4hRHeaF", category: "guantoni" },
-      { name: "Venum Challenger 3.0", price: 38.49, image_url: "https://m.media-amazon.com/images/I/81IkCNrC+AL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4hXwB6m", category: "guantoni" },
-      { name: "FIGHTR® Paradenti", price: 14.99, image_url: "https://m.media-amazon.com/images/I/71IGbN+QYuL._AC_SL1500_.jpg", affiliate_url: "https://amzn.to/4445nF9", category: "paradenti" },
-      { name: "LEONE 1947 - TOP GUARD", price: 10.99, image_url: "https://m.media-amazon.com/images/I/510dyT0SoUL._AC_SL1294_.jpg", affiliate_url: "https://amzn.to/4hSbfab", category: "paradenti" }
-    ];
-
-    function numberize(v){
-      const n = typeof v==='number' ? v : parseFloat(String(v).replace(/[^0-9.,]/g,'').replace(',','.'));
-      return isNaN(n)? null : n;
-    }
-    function formatPrice(v){
-      const n = numberize(v); if(n===null) return v??'';
-      return n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
-    }
-
-    function render(){
-      const q = search.value.trim().toLowerCase();
-      let list = products.filter(p => !q || (p.name||'').toLowerCase().includes(q));
-      const s = sortSel.value;
-      if(s==='price-asc') list.sort((a,b)=> (numberize(a.price)||Infinity)-(numberize(b.price)||Infinity));
-      if(s==='price-desc') list.sort((a,b)=> (numberize(b.price)||-Infinity)-(numberize(a.price)||-Infinity));
-      if(s==='name-asc') list.sort((a,b)=> (a.name||'').localeCompare(b.name||''));
-      if(s==='name-desc') list.sort((a,b)=> (b.name||'').localeCompare(a.name||''));
-
-      const guantoni = list.filter(p=>p.category==='guantoni');
-      const paradenti = list.filter(p=>p.category==='paradenti');
-
-      const renderList = (arr, container) => {
-        container.innerHTML = '';
-        arr.forEach(p=>{
-          const art = document.createElement('article');
-          art.className='card';
-          art.innerHTML = `
-            <div class="imgwrap">${p.image_url?`<img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy"/>`:'<div class="note">Nessuna immagine</div>'}</div>
-            <div class="body">
-              <div class="title">${escapeHtml(p.name)}</div>
-              <div class="price">${formatPrice(p.price)}</div>
-              <a class="btn" href="${p.affiliate_url}" target="_blank" rel="nofollow sponsored noopener">Acquista su Amazon
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 12h11.586l-4.293-4.293 1.414-1.414L20.414 12l-6.707 6.707-1.414-1.414L16.586 13H5z"/></svg>
-              </a>
-              <button class="btn share-btn" type="button">Condividi</button>
-            </div>`;
-          container.appendChild(art);
-          const shareBtn = art.querySelector('.share-btn');
-          shareBtn.addEventListener('click', ()=>{
-            if (navigator.share) {
-              navigator.share({ title: p.name, url: p.affiliate_url });
-            } else if (navigator.clipboard) {
-              navigator.clipboard.writeText(p.affiliate_url).then(()=>alert('Link copiato negli appunti.'));
-            } else {
-              alert('Condivisione non supportata. Copia manualmente: ' + p.affiliate_url);
-            }
-          });
-        });
-      };
-
-      renderList(guantoni, gridGuantoni);
-      renderList(paradenti, gridParadenti);
-    }
-
-    function escapeHtml(s){
-      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
-    }
-
-    search.addEventListener('input', render);
-    sortSel.addEventListener('change', render);
-
-    render();
-  </script>
 </body>
 </html>
